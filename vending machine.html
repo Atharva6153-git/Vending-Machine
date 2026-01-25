@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vending Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Currency Input Page -->
+    <div id="currencyPage" class="page active">
+        <div class="currency-container">
+            <div class="vending-machine-icon">
+                <div class="machine-body">
+                    <div class="screen">
+                        <div class="screen-content">
+                            <h1>Vending Machine</h1>
+                            <p>Insert Currency (₹)</p>
+                        </div>
+                    </div>
+                    <div class="coin-slot"></div>
+                    <div class="dispenser"></div>
+                </div>
+            </div>
+            <div class="input-section">
+                <h2>Welcome to the Vending Machine!</h2>
+                <p>Please enter the amount you want to add (in Indian Rupees)</p>
+                <div class="input-group">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="currencyInput" placeholder="Enter amount" min="0" step="1">
+                    <button id="addCurrencyBtn">Add Money</button>
+                </div>
+                <div class="balance-display">
+                    <span>Current Balance: ₹<span id="currentBalance">0</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Page -->
+    <div id="productsPage" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>Vending Machine</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#coke" class="nav-link">Coke</a>
+                <a href="#fanta" class="nav-link">Fanta</a>
+                <a href="#pepsi" class="nav-link">Pepsi</a>
+                <a href="#sprite" class="nav-link">Sprite</a>
+            </div>
+            <div class="balance-info">
+                <span>Balance: ₹<span id="navBalance">0</span></span>
+            </div>
+            <button id="exitBtn" class="exit-btn">Exit</button>
+        </nav>
+
+        <main class="products-container">
+            <!-- Coke Section -->
+            <section id="coke" class="product-section">
+                <div class="product-card">
+                    <div class="product-animation">
+                        <img src="cokie-removebg-preview.png" alt="Coca-Cola">
+                    </div>
+                    <div class="product-info">
+                        <h2>Coca-Cola</h2>
+                        <div class="price-tag">
+                            <span class="price">₹25</span>
+                        </div>
+                        <button class="purchase-btn" data-product="Coke" data-price="25">Purchase</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Fanta Section -->
+            <section id="fanta" class="product-section">
+                <div class="product-card">
+                    <div class="product-animation">
+                        <img src="fentu-removebg-preview.png" alt="Fanta">
+                    </div>
+                    <div class="product-info">
+                        <h2>Fanta</h2>
+                        <div class="price-tag">
+                            <span class="price">₹20</span>
+                        </div>
+                        <button class="purchase-btn" data-product="Fanta" data-price="20">Purchase</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pepsi Section -->
+            <section id="pepsi" class="product-section">
+                <div class="product-card">
+                    <div class="product-animation">
+                        <img src="pepsi trans.png" alt="Pepsi">
+                    </div>
+                    <div class="product-info">
+                        <h2>Pepsi</h2>
+                        <div class="price-tag">
+                            <span class="price">₹25</span>
+                        </div>
+                        <button class="purchase-btn" data-product="Pepsi" data-price="25">Purchase</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sprite Section -->
+            <section id="sprite" class="product-section">
+                <div class="product-card">
+                    <div class="product-animation">
+                        <img src="sipirtie-removebg-preview.png" alt="Sprite">
+                    </div>
+                    <div class="product-info">
+                        <h2>Sprite</h2>
+                        <div class="price-tag">
+                            <span class="price">₹22</span>
+                        </div>
+                        <button class="purchase-btn" data-product="Sprite" data-price="22">Purchase</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Purchase Confirmation Modal -->
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <h2>Purchase Successful!</h2>
+            <div class="purchase-details">
+                <p>Product: <span id="purchasedProduct"></span></p>
+                <p>Amount Paid: ₹<span id="amountPaid"></span></p>
+                <p>Remaining Balance: ₹<span id="remainingBalance"></span></p>
+            </div>
+            <button id="continueShopping" class="continue-btn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="vending-machine.js"></script>
+</body>
+</html>
